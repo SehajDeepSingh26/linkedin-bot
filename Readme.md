@@ -28,6 +28,8 @@ In case chrome.exe doesn't work, add the path of chrome.exe instead of chrome.ex
 ```js
  C:\Program Files\Google\Chrome\Application\chrome.exe
 ``` 
+
+OR you can execute ```npm run browser``` as mentioned below in the usage.
  
 
 Then ensure you are logged into LinkedIn in the Chrome browser instance before executing the bot.
@@ -53,7 +55,12 @@ npm install
 ## Usage
 
 ```bash
-node linkedin-liker.js
+    npm run browser
+```
+This opens a browser, Log in here with your LinkedIn profile creds.
+
+```bash
+    npm run dev
 ```
 
 The bot will connect to the Chrome instance, navigate to the specified URL, load posts, and automatically like eligible content.

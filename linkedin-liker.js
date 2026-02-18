@@ -1,4 +1,4 @@
-const puppeteer = require('puppeteer');
+const puppeteer = require('puppeteer-core');
 
 const CONFIG = {
   email: 'email@gmail.com',
@@ -29,7 +29,7 @@ async function likeLinkedInPosts() {
     console.log('Starting automation...');
     
     const browser = await puppeteer.connect({
-      browserURL: 'http://localhost:9222'
+      browserURL: 'http://127.0.0.1:9222'
     });
     
     const pages = await browser.pages();
@@ -59,7 +59,7 @@ async function likeLinkedInPosts() {
       postsUrl = CONFIG.targetUrl + 'recent-activity/all/';
     }
     
-    await page.goto(postsUrl, { waitUntil: 'networkidle2', timeout: 30000 });
+    await page.goto(postsUrl);
     console.log('Page loaded');
   
     await sleep(3000);
@@ -99,7 +99,7 @@ async function likeLinkedInPosts() {
       if (currentPostCount === previousPostCount) {
         console.log('No new posts loaded, trying again...');
         scrollAttempts++;
-        if (scrollAttempts >= 3 && currentPostCount === previousPostCount) {
+        if (scrollAttempts >= 6 && currentPostCount === previousPostCount) {
           console.log('No more posts available');
           break;
         }
